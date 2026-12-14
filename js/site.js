@@ -1,0 +1,43 @@
+(function(){
+  // menú móvil
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+  if(btn&&nav){
+    btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');});
+    nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+  }
+  // filtros del portafolio
+  var chips=document.querySelectorAll('.chip'),films=document.querySelectorAll('.film');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    c.setAttribute('aria-pressed','true');
+    var f=c.getAttribute('data-f');
+    films.forEach(function(el){el.classList.toggle('hide',f!=='todo'&&el.getAttribute('data-cat').indexOf(f)<0);});
+  });});
+  // videos: cargar solo al dar play
+  document.querySelectorAll('.film .play[data-src]').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.film video').forEach(function(v){v.pause();});
+    var m=b.parentNode,v=document.createElement('video');
+    v.src=b.getAttribute('data-src');v.controls=true;v.autoplay=true;v.playsInline=true;
+    v.setAttribute('poster',b.getAttribute('data-poster'));
+    v.setAttribute('aria-label',b.getAttribute('aria-label'));
+    m.innerHTML='';m.appendChild(v);v.play().catch(function(){});
+  });});
+  // botón showreel: lleva al portafolio y reproduce el primero
+  var sr=document.getElementById('ver-showreel');
+  if(sr){sr.addEventListener('click',function(e){var p=document.querySelector('.film .play[data-src]');if(p){e.preventDefault();document.getElementById('obras').scrollIntoView({behavior:'smooth'});setTimeout(function(){p.click();},500);}});}
+  // formulario: arma el mensaje y abre WhatsApp
+  var f=document.getElementById('cotizar');
+  if(f){f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.reportValidity())return;
+    var d=new FormData(f);
+    var msg='Hola Julián, te escribo desde tu página web.%0A%0A'+
+      '*Nombre:* '+encodeURIComponent(d.get('nombre'))+'%0A'+
+      (d.get('correo')?'*Correo:* '+encodeURIComponent(d.get('correo'))+'%0A':'')+
+      '*Proyecto:* '+encodeURIComponent(d.get('tipo'))+'%0A'+
+      (d.get('fecha')?'*Fecha de entrega:* '+encodeURIComponent(d.get('fecha'))+'%0A':'')+
+      '%0A'+encodeURIComponent(d.get('mensaje'));
+    window.open('https://wa.me/573128385788?text='+msg,'_blank','noopener');
+  });}
+  var y=document.getElementById('y');if(y)y.textContent=new Date().getFullYear();
+})();
