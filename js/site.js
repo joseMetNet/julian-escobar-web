@@ -33,6 +33,14 @@
       rail.scrollTo({left:rail.scrollLeft+vis[i].getBoundingClientRect().left-vis[idx()].getBoundingClientRect().left,behavior:'smooth'});});});
     window.__rail();
   }
+  // servicios: video de fondo y aparición suave al llegar
+  var ss=document.querySelector('.svc-sec'),sv=ss&&ss.querySelector('.svc-bg');
+  if(ss){
+    var start=function(){if(sv&&!sv.src){sv.src=sv.getAttribute('data-src');sv.playbackRate=.8;}if(sv)sv.play().catch(function(){});};
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ss.classList.add('in');start();}else if(sv&&sv.src){sv.pause();}});},{threshold:.2}).observe(ss);
+    }else{ss.classList.add('in');start();}
+  }
   // videos: cargar solo al dar play
   document.querySelectorAll('.film .play[data-src]').forEach(function(b){b.addEventListener('click',function(){
     document.querySelectorAll('.film video').forEach(function(v){v.pause();});

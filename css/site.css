@@ -102,11 +102,20 @@ section.block{padding:110px 0}
 .work span{font-size:14px;color:var(--paper-muted);align-self:center}
 
 /* services */
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.svc div{background:var(--bg);padding:36px 32px}
+.svc-sec{position:relative;overflow:hidden;isolation:isolate}
+.svc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06);transition:transform 8s ease-out}
+.svc-sec.in .svc-bg{transform:scale(1)}
+.svc-sec:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,11,12,.88) 0%,rgba(11,11,12,.42) 50%,rgba(11,11,12,.8) 100%)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(242,238,232,.12);border:1px solid rgba(242,238,232,.12)}
+.svc div{position:relative;background:rgba(11,11,12,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:36px 32px;opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease,background .35s}
+.svc div:before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--red2);transition:width .5s ease}
+.svc-sec.in .svc div{opacity:1;transform:none}
+.svc-sec.in .svc div:nth-child(2){transition-delay:.15s,.15s,0s}.svc-sec.in .svc div:nth-child(3){transition-delay:.3s,.3s,0s}.svc-sec.in .svc div:nth-child(4){transition-delay:.45s,.45s,0s}
+.svc div:hover{background:rgba(11,11,12,.38)}.svc div:hover:before{width:100%}
 .svc .n{font-family:var(--serif);font-size:22px;color:var(--red2)}
 .svc h3{margin:10px 0 8px;font-size:20px;font-weight:600}
-.svc p{margin:0;font-size:15px;color:var(--muted)}
+.svc p{margin:0;font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.svc div{opacity:1;transform:none;transition:none}}
 @media (max-width:700px){.svc{grid-template-columns:1fr}}
 
 .studio{position:relative;min-height:min(680px,80vh);display:flex;align-items:flex-end;overflow:hidden}
