@@ -90,6 +90,7 @@ section.block{padding:110px 0}
 .paper a:hover{color:#B30F15}
 .concert{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
 .concert img{flex:1 1 380px;max-width:540px;width:100%;aspect-ratio:1;object-fit:cover}
+.concert .concert-vid{flex:1 1 380px;max-width:600px;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#111}
 .concert .txt{flex:999 1 460px;min-width:0}
 .work{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:20px 0;border-top:1px solid #CFC8BD}
 .work h3{margin:0 0 2px;font-family:var(--serif);font-size:28px;font-weight:600}
