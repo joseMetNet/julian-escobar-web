@@ -123,7 +123,7 @@ section.block{padding:110px 0}
 .bio{background:var(--panel)}
 .bio .grid{display:flex;flex-wrap:wrap;gap:64px}
 .bio .photos{flex:1 1 300px;max-width:400px;display:grid;gap:16px}
-.bio .photos img{width:100%;object-fit:cover}
+.bio .photos{align-self:flex-start}.bio .photos img{width:100%;height:auto;aspect-ratio:800/1207;object-fit:cover;display:block}
 .bio .txt{flex:999 1 480px;min-width:0}
 .bio p:not(.eyebrow){color:var(--soft);font-size:18px;line-height:1.7;margin:0 0 18px}
 .edu{list-style:none;margin:28px 0 32px;padding:0;border-top:1px solid var(--line)}
