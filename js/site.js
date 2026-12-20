@@ -41,6 +41,11 @@
       new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ss.classList.add('in');start();}else if(sv&&sv.src){sv.pause();}});},{threshold:.2}).observe(ss);
     }else{ss.classList.add('in');start();}
   }
+  // playlists de SoundCloud: cargan al acercarse
+  var ifr=document.querySelectorAll('.pl-player iframe[data-src]');
+  var ld=function(f){if(!f.src)f.src=f.getAttribute('data-src');};
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ld(e.target);io.unobserve(e.target);}});},{rootMargin:'400px'});ifr.forEach(function(f){io.observe(f);});}
+  else ifr.forEach(ld);
   // videos: cargar solo al dar play
   document.querySelectorAll('.film .play[data-src]').forEach(function(b){b.addEventListener('click',function(){
     document.querySelectorAll('.film video').forEach(function(v){v.pause();});

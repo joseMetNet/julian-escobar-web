@@ -168,3 +168,22 @@ footer img{height:54px;width:auto}
 .wa-float:hover{transform:scale(1.05)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* catálogo sonoro */
+.sonoro{margin-top:96px;padding-top:72px;border-top:1px solid var(--line)}
+.sonoro .h2{margin-bottom:12px}
+.sonoro-lead{margin:0 0 40px;color:var(--muted);max-width:560px;font-size:16px}
+.pls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pl{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.pl:hover{border-color:rgba(255,74,79,.45);transform:translateY(-3px)}
+.pl header{display:flex;gap:16px;align-items:flex-start;padding:24px 24px 18px;min-height:112px}
+.pl-n{font-family:var(--serif);font-size:34px;line-height:1;color:var(--red2)}
+.pl h3{margin:0 0 4px;font-size:19px;font-weight:600;line-height:1.3}
+.pl header p{margin:0;font-size:14px;color:var(--muted)}
+.pl-player{background:#111;height:340px}
+.pl-player iframe{display:block;width:100%;height:100%;border:0}
+.pl footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;border-top:1px solid var(--line);font-size:13px}
+.pl footer a{color:var(--soft)}
+.pl-tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red2);border:1px solid rgba(255,74,79,.4);padding:5px 10px;white-space:nowrap}
+@media (max-width:1100px){.pls{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.pl header{min-height:0}.sonoro{margin-top:56px;padding-top:48px}.pls{grid-template-columns:1fr;gap:18px}.pl-player{height:300px}}
