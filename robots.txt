@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://julianescobarcomposer.com/sitemap.xml
