@@ -125,6 +125,8 @@ section.block{padding:110px 0}
 .studio p{margin:0;font-family:var(--serif);font-size:clamp(26px,3vw,36px);max-width:760px;line-height:1.2}
 
 /* agenda */
+.agenda-vid{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:center 60%;background:#111;margin-bottom:12px}
+@media (max-width:760px){.agenda-vid{aspect-ratio:16/9}}
 .ev{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
 .ev .d{font-family:var(--serif);font-size:30px;color:var(--red2);line-height:1.1}
 .ev h3{margin:0 0 2px;font-size:19px;font-weight:600}
