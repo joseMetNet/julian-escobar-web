@@ -1,0 +1,6 @@
+privado/config.php
+je-config.php
+*.json.key
+subidas/*
+!subidas/.htaccess
+!subidas/.gitkeep

@@ -70,7 +70,32 @@
       '*Proyecto:* '+encodeURIComponent(d.get('tipo'))+'%0A'+
       (d.get('fecha')?'*Fecha de entrega:* '+encodeURIComponent(d.get('fecha'))+'%0A':'')+
       '%0A'+encodeURIComponent(d.get('mensaje'));
-    window.open('https://wa.me/573128385788?text='+msg,'_blank','noopener');
+    var wa='https://wa.me/573128385788?text='+msg;
+    if(!f.dataset.api){ev('mensaje_whatsapp',{tipo:d.get('tipo')||''});window.open(wa,'_blank','noopener');return;}
+    var b=f.querySelector('button[type=submit]'),n=f.querySelector('.note'),bt=b.textContent;
+    b.disabled=true;b.textContent='Enviando…';
+    var datos={};d.forEach(function(v,k){datos[k]=v;});
+    fetch(f.dataset.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.ok,j:j};});})
+      .then(function(r){
+        if(r.ok){ev('mensaje_enviado',{tipo:datos.tipo||''});f.reset();n.textContent='¡Gracias! Tu mensaje le llegó a Julián y te responderá pronto. ';}
+        else{n.textContent=(r.j.error||'No se pudo enviar.')+' ';}
+        var a=document.createElement('a');a.href=wa;a.target='_blank';a.rel='noopener';a.textContent=r.ok?'¿Prefieres WhatsApp? Escríbele aquí.':'Envíalo por WhatsApp.';n.appendChild(a);
+      })
+      .catch(function(){window.open(wa,'_blank','noopener');})
+      .then(function(){b.disabled=false;b.textContent=bt;});
   });}
+  // Eventos para Google Analytics (se ven en el panel)
+  function ev(n,p){if(typeof window.gtag==='function')window.gtag('event',n,p||{});}
+  window.__ev=ev;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a,button.play');if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(a.classList.contains('play'))ev('video_obra',{obra:a.getAttribute('aria-label')||''});
+    else if(h.indexOf('wa.me')>-1)ev('clic_whatsapp');
+    else if(h.indexOf('soundcloud.com')>-1)ev('clic_soundcloud');
+    else if(h.indexOf('.pdf')>-1)ev('descarga_resena');
+    else if(/instagram|youtube|tiktok/.test(h))ev('clic_redes',{red:(h.match(/instagram|youtube|tiktok/)||[''])[0]});
+  },true);
   var y=document.getElementById('y');if(y)y.textContent=new Date().getFullYear();
 })();

@@ -1,0 +1,8 @@
+# En Vercel solo va la página estática; el panel y la API son para el hosting con PHP
+admin
+api
+privado
+subidas
+index.php
+.htaccess
+.user.ini
