@@ -20,7 +20,7 @@
     var vis=[];
     var pad=function(n){return(n<10?'0':'')+n;};
     var idx=function(){var l=rail.getBoundingClientRect().left+parseFloat(getComputedStyle(rail).paddingLeft),b=0,bd=1e9;vis.forEach(function(el,i){var d=Math.abs(el.getBoundingClientRect().left-l);if(d<bd){bd=d;b=i;}});return b;};
-    var nav=document.querySelector('.rail-nav');var upd=function(){var fit=rail.scrollWidth<=rail.clientWidth+4;if(nav)nav.style.visibility=fit?'hidden':'';var i=idx(),end=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4;if(end&&!fit)i=vis.length-1;
+    var rnav=document.querySelector('.rail-nav');var upd=function(){var fit=rail.scrollWidth<=rail.clientWidth+4;if(rnav)rnav.style.visibility=fit?'hidden':'';var i=idx(),end=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4;if(end&&!fit)i=vis.length-1;
       Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i);});
       if(cnt)cnt.textContent=pad(i+1)+' / '+pad(vis.length);
       if(nbs[0])nbs[0].disabled=rail.scrollLeft<4;if(nbs[1])nbs[1].disabled=end;};
