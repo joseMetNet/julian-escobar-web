@@ -61,19 +61,22 @@ cabecera(($id ? 'Editar ' : 'Agregar ') . $S['singular'], 'seccion.php?s=' . $k)
 ?>
 <div class="det-head"><div><p class="migas"><a href="seccion.php?s=<?= e($k) ?>">← <?= e($S['nombre']) ?></a></p><h1><?= $id ? 'Editar ' : 'Agregar ' ?><?= e($S['singular']) ?></h1></div></div>
 <?= $err ? aviso($err, 'error') : '' ?>
+<p class="ayuda-en">Los campos <b>En inglés</b> son los que se ven cuando el visitante toca <b>EN</b> en la página. Si deja uno vacío, se muestra el texto en español.</p>
 <form method="post" enctype="multipart/form-data" class="caja form editor"><?= csrf_campo() ?>
-<?php foreach ($S['campos'] as $c => [$label, $tipo, $oblig]): $v = (string)($d[$c] ?? ''); $req = $oblig ? ' required' : ''; ?>
+<?php foreach ($S['campos'] as $c => [$label, $tipo, $oblig]): $v = (string)($d[$c] ?? ''); $req = $oblig ? ' required' : '';
+  $esEn = str_ends_with($c, '_en'); $cls = $esEn ? ' class="en"' : '';
+  if ($esEn && $v === '' && !$_POST) $v = en_sugerido(substr($c, 0, -3), (string)($d[substr($c, 0, -3)] ?? '')); ?>
   <?php if ($tipo === 'text'): ?>
-    <label><?= e($label) ?><input type="text" name="<?= $c ?>" value="<?= e($v) ?>" maxlength="300"<?= $req ?>></label>
+    <label<?= $cls ?>><?= e($label) ?><input type="text" name="<?= $c ?>" value="<?= e($v) ?>" maxlength="300"<?= $req ?>></label>
   <?php elseif ($tipo === 'textarea'): ?>
-    <label><?= e($label) ?><textarea name="<?= $c ?>" rows="3" maxlength="3000"<?= $req ?>><?= e($v) ?></textarea></label>
+    <label<?= $cls ?>><?= e($label) ?><textarea name="<?= $c ?>" rows="3" maxlength="3000"<?= $req ?>><?= e($v) ?></textarea></label>
   <?php elseif ($tipo === 'ficha'): ?>
-    <label><?= e($label) ?><textarea name="<?= $c ?>" rows="7" maxlength="3000" placeholder="Dirección: Nombre&#10;Productora: Nombre&#10;Origen: Colombia"><?= e($v) ?></textarea></label>
+    <label<?= $cls ?>><?= e($label) ?><textarea name="<?= $c ?>" rows="7" maxlength="3000" placeholder="Dirección: Nombre&#10;Productora: Nombre&#10;Origen: Colombia"><?= e($v) ?></textarea></label>
   <?php elseif ($tipo === 'soundcloud'): ?>
-    <label><?= e($label) ?><textarea name="<?= $c ?>" rows="3" maxlength="3000" placeholder='<iframe ... src="https://w.soundcloud.com/player/?url=...playlists...'<?= $req ?>><?= e($v) ?></textarea></label>
+    <label<?= $cls ?>><?= e($label) ?><textarea name="<?= $c ?>" rows="3" maxlength="3000" placeholder='<iframe ... src="https://w.soundcloud.com/player/?url=...playlists...'<?= $req ?>><?= e($v) ?></textarea></label>
     <?php if ($src = soundcloud_src($v)): ?><div class="prev-sc"><iframe title="Vista previa" src="<?= e($src) ?>&amp;color=%23ff5500&amp;visual=false" loading="lazy"></iframe></div><?php endif; ?>
   <?php elseif ($tipo === 'select'): ?>
-    <label><?= e($label) ?><select name="<?= $c ?>"<?= $req ?>><?php foreach ($S['campos'][$c][3] as $ok => $ot): ?><option value="<?= e((string)$ok) ?>"<?= $v === (string)$ok ? ' selected' : '' ?>><?= e($ot) ?></option><?php endforeach; ?></select></label>
+    <label<?= $cls ?>><?= e($label) ?><select name="<?= $c ?>"<?= $req ?>><?php foreach ($S['campos'][$c][3] as $ok => $ot): ?><option value="<?= e((string)$ok) ?>"<?= $v === (string)$ok ? ' selected' : '' ?>><?= e($ot) ?></option><?php endforeach; ?></select></label>
   <?php elseif ($tipo === 'imagen'): ?>
     <div class="campo-archivo"><span class="lbl"><?= e($label) ?></span>
       <?php if ($v): ?><img src="<?= e(url_segura($v)) ?>" alt="Imagen actual" class="prev<?= $k === 'proyectos' ? ' vert' : '' ?>"><?php endif; ?>

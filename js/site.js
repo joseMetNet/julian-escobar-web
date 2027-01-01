@@ -64,11 +64,12 @@
     e.preventDefault();
     if(!f.reportValidity())return;
     var d=new FormData(f);
-    var msg='Hola Julián, te escribo desde tu página web.%0A%0A'+
-      '*Nombre:* '+encodeURIComponent(d.get('nombre'))+'%0A'+
-      (d.get('correo')?'*Correo:* '+encodeURIComponent(d.get('correo'))+'%0A':'')+
-      '*Proyecto:* '+encodeURIComponent(d.get('tipo'))+'%0A'+
-      (d.get('fecha')?'*Fecha de entrega:* '+encodeURIComponent(d.get('fecha'))+'%0A':'')+
+    var en=window.__lang==='en';
+    var msg=(en?'Hi Julián, I am writing from your website.%0A%0A':'Hola Julián, te escribo desde tu página web.%0A%0A')+
+      (en?'*Name:* ':'*Nombre:* ')+encodeURIComponent(d.get('nombre'))+'%0A'+
+      (d.get('correo')?(en?'*Email:* ':'*Correo:* ')+encodeURIComponent(d.get('correo'))+'%0A':'')+
+      (en?'*Project:* ':'*Proyecto:* ')+encodeURIComponent(d.get('tipo'))+'%0A'+
+      (d.get('fecha')?(en?'*Delivery date:* ':'*Fecha de entrega:* ')+encodeURIComponent(d.get('fecha'))+'%0A':'')+
       '%0A'+encodeURIComponent(d.get('mensaje'));
     var wa='https://wa.me/573128385788?text='+msg;
     if(!f.dataset.api){ev('mensaje_whatsapp',{tipo:d.get('tipo')||''});window.open(wa,'_blank','noopener');return;}

@@ -94,7 +94,7 @@ function cabecera(string $titulo, string $activo = ''): void {
     $u = usuario_actual();
     echo '<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<meta name="robots" content="noindex, nofollow"><title>' . e($titulo) . ' · Panel Julián Escobar</title>'
-        . '<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="admin.css?v=1"><script src="admin.js?v=1" defer></script></head><body class="' . ($u ? 'con-menu' : 'sin-menu') . '">';
+        . '<link rel="icon" href="/img/favicon.png"><link rel="stylesheet" href="admin.css?v=2"><script src="admin.js?v=1" defer></script></head><body class="' . ($u ? 'con-menu' : 'sin-menu') . '">';
     if ($u) {
         echo '<aside class="lado" id="lado"><a href="index.php" class="marca"><img src="/img/logo-blanco.webp" alt="Julián Escobar" width="150" height="78"><span>Panel administrador</span></a><nav aria-label="Menú del panel">';
         foreach (menu_panel($u) as $grupo => $items) {

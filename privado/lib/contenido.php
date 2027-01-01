@@ -5,7 +5,9 @@ declare(strict_types=1);
 /* Cada sección: nombre, ayuda, campo que se muestra en la lista y campos del formulario.
    Tipos de campo: text, textarea, select, imagen, video, ficha, soundcloud */
 function secciones(): array {
-    return [
+    static $cache = null;
+    if ($cache !== null) return $cache;
+    $base = [
         'obras' => [
             'nombre' => 'Portafolio de videos', 'grupo' => 'Página', 'singular' => 'obra', 'titulo' => 'titulo',
             'ayuda' => 'Las obras de «Música para la imagen». En computador se ven en cuadrícula de 3 columnas y en celular en carrusel.',
@@ -67,6 +69,70 @@ function secciones(): array {
             ],
         ],
     ];
+    // Cada texto que se ve en la página tiene al lado su versión en inglés (opcional)
+    foreach ($base as $k => &$S) {
+        $c2 = [];
+        foreach ($S['campos'] as $c => $def) {
+            $c2[$c] = $def;
+            if (in_array($c, TRADUCIBLES[$k] ?? [], true)) $c2[$c . '_en'] = ['En inglés (opcional)', $def[1], false];
+        }
+        $S['campos'] = $c2;
+    }
+    unset($S);
+    return $cache = $base;
+}
+
+/* Campos de cada sección que tienen versión en inglés */
+const TRADUCIBLES = [
+    'obras' => ['titulo', 'categoria', 'descripcion'],
+    'discografia' => ['titulo', 'subtitulo', 'etiqueta'],
+    'proyectos' => ['tipo', 'titulo', 'ficha', 'alt'],
+    'servicios' => ['titulo', 'texto'],
+    'agenda' => ['fecha', 'titulo', 'lugar'],
+    'franja' => ['texto'],
+];
+
+/* Diccionario español → inglés de la página (el mismo que usa el botón EN) */
+function diccionario_en(): array {
+    static $d = null;
+    if ($d === null) {
+        $j = @file_get_contents(je_raiz() . '/js/i18n-en.json');
+        $d = $j ? (json_decode($j, true) ?: []) : [];
+    }
+    return $d;
+}
+
+/* Inglés sugerido para un campo vacío, a partir del diccionario de la página */
+function en_sugerido(string $c, string $es): string {
+    if ($es === '') return '';
+    $D = diccionario_en();
+    $t = fn($x) => $D[trim(preg_replace('/\s+/u', ' ', $x))] ?? '';
+    if ($c === 'ficha') {
+        $out = []; $alguno = false;
+        foreach (ficha_filas($es) as [$k, $v]) {
+            $tk = $k !== '' ? ($t($k) ?: $k) : ''; $tv = $t($v) ?: $v;
+            if ($tk !== $k || $tv !== $v) $alguno = true;
+            $out[] = $tk !== '' ? $tk . ': ' . $tv : $tv;
+        }
+        return $alguno ? implode("\n", $out) : '';
+    }
+    return $t($es);
+}
+
+/* Pares español → inglés escritos en el panel; index.php los pasa a la página para el botón EN */
+function traducciones_registrar(string $es, string $en): void {
+    $es = trim(preg_replace('/\s+/u', ' ', $es)); $en = trim($en);
+    if ($es !== '' && $en !== '') $GLOBALS['__je_trad'][$es] = $en;
+}
+function traducciones_de(string $sec, array $d): void {
+    foreach (TRADUCIBLES[$sec] ?? [] as $c) {
+        $es = (string)($d[$c] ?? ''); $en = (string)($d[$c . '_en'] ?? '');
+        if ($es === '' || $en === '') continue;
+        if ($c === 'ficha') {   // etiqueta y valor de cada línea, en el mismo orden
+            $a = ficha_filas($es); $b = ficha_filas($en);
+            foreach ($a as $i => [$k, $v]) if (isset($b[$i])) { traducciones_registrar($k, $b[$i][0]); traducciones_registrar($v, $b[$i][1]); }
+        } else traducciones_registrar($es, $en);
+    }
 }
 
 /* Contenido con el que arranca el panel: exactamente lo que hoy tiene la página */
@@ -190,6 +256,7 @@ function render_seccion(string $sec, array $items): string {
     foreach (array_values($items) as $i => $it) {
         $d = $it['d']; $n = str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT);
         $g = fn($k) => e((string)($d[$k] ?? ''));
+        traducciones_de($sec, $d);
         switch ($sec) {
             case 'franja':
                 $h .= '<span>' . $g('texto') . '</span>';

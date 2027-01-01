@@ -20,6 +20,9 @@ try {
         $listo = str_replace('<form id="cotizar" class="quote" novalidate>', '<form id="cotizar" class="quote" novalidate data-api="/api/contacto.php"><input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">', $listo);
         $listo = str_replace('<button class="btn btn-red" type="submit">Enviar por WhatsApp</button>', '<button class="btn btn-red" type="submit">Enviar mensaje</button>', $listo);
         $listo = str_replace('Al enviar se abre WhatsApp con tu mensaje listo. Tus datos solo se usan para responderte.', 'Tu mensaje le llega a Julián por correo. Tus datos solo se usan para responderte.', $listo);
+        // Traducciones escritas en el panel para el botón EN
+        $tr = $GLOBALS['__je_trad'] ?? [];
+        if ($tr) $listo = str_replace('<script src="/js/i18n.js', '<script>window.__I18N_EXTRA=' . json_encode($tr, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>' . "\n" . '<script src="/js/i18n.js', $listo);
         cache_set($clave, $listo, 6 * 3600);
     }
     $html = $listo;

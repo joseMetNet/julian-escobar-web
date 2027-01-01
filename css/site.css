@@ -20,6 +20,12 @@ a:hover{color:var(--red2)}
 .logo img{height:46px;width:auto}
 .nav{display:flex;gap:28px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
 .top .cta{border:1px solid var(--red);padding:11px 18px;font-size:14px;font-weight:600}
+.top .acts{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{background:none;border:0;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;line-height:1;letter-spacing:.08em;padding:0 10px;height:40px;min-width:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (max-width:1020px){.lang button{height:46px}}
 .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:46px;height:46px;cursor:pointer}
 @media (max-width:1020px){
  .nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
